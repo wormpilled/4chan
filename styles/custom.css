@@ -1,0 +1,326 @@
+/* /var/www/html/violent_monkey/4chan/styles/custom.css */
+
+/* --- Post Highlighter Styles --- */
+#post-lookup-popup {
+    position: absolute;
+    z-index: 10000;
+    background-color: #f0e0e6;
+    border: 1px solid #d9c8cf;
+    padding: 10px;
+    font-size: 13px;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+body.yotsuba-b #post-lookup-popup {
+    background-color: #d6daf0;
+    border: 1px solid #c3c8e0;
+}
+.post-popup-header {
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #d9c8cf;
+    color: #777;
+}
+body.yotsuba-b .post-popup-header {
+    border-bottom: 1px solid #c3c8e0;
+}
+.post-popup-no {
+    font-weight: bold;
+    color: #555;
+}
+.post-popup-body {
+    max-height: 200px;
+    overflow-y: auto;
+}
+.post-popup-body blockquote {
+    margin: 0;
+}
+
+
+/* --- Catalog Reformer Styles --- */
+#reformed-catalog-container {
+    width: 98%;
+    max-width: none;
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: calc(100vh - 40px);
+    font-family: Arial, sans-serif;
+}
+
+#reformed-catalog-controls {
+    flex-shrink: 0;
+}
+
+.control-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+}
+body.yotsuba-b .control-btn {
+    background-color: #d8dae8;
+    border-color: #b9bde0;
+}
+.control-btn:hover {
+    background-color: #d0d0d0;
+}
+body.yotsuba-b .control-btn:hover {
+    background-color: #c7cae0;
+}
+
+
+#reformed-catalog-columns-wrapper {
+    display: flex;
+    gap: 10px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.miller-column {
+    flex: 1;
+    min-width: 350px;
+    background-color: #f0f0f0;
+    border: 2px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 4px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+body.yotsuba-b .miller-column {
+    background-color: #eef2ff;
+    border-color: #d8dae8;
+}
+
+.miller-column.focused {
+    border-color: #f7acbe;
+    box-shadow: 0 0 8px rgba(231, 111, 138, 0.7);
+}
+body.yotsuba-b .miller-column.focused {
+    border-color: #a2addc;
+    box-shadow: 0 0 8px rgba(98, 114, 183, 0.7);
+}
+
+.miller-column-header {
+    padding: 8px 12px;
+    font-weight: bold;
+    background-color: #e0e0e0;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+    color: #333;
+    flex-shrink: 0;
+}
+body.yotsuba-b .miller-column-header {
+    background-color: #d8dae8;
+    border-color: #b9bde0;
+}
+
+#hidden-threads-column .miller-column-header {
+    background-color: #e0e0e0;
+}
+body.yotsuba-b #hidden-threads-column .miller-column-header {
+    background-color: #d8dae8;
+}
+
+
+.miller-column-content {
+    overflow-y: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.reformed-thread-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background-color: #f0e0e6;
+    border: 1px solid #d9c8cf;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    border-radius: 4px;
+}
+body.yotsuba-b .reformed-thread-item {
+    background-color: #d6daf0;
+    border: 1px solid #c3c8e0;
+}
+
+.reformed-thread-item.context-hidden {
+    background-color: #e8e8e8;
+    border-color: #d8d8d8;
+    opacity: 0.8;
+}
+body.yotsuba-b .reformed-thread-item.context-hidden {
+    background-color: #e0e2ee;
+    border-color: #d0d2e0;
+}
+.reformed-thread-item.context-hidden:hover {
+    opacity: 1;
+}
+
+.reformed-thread-item:hover {
+    background-color: #d9c8cf;
+    border-color: #bfaab3;
+}
+body.yotsuba-b .reformed-thread-item:hover {
+    background-color: #c3c8e0;
+    border-color: #aab0d1;
+}
+
+.reformed-thread-item.highlighted {
+    background-color: #f7acbe !important;
+    border-color: #e88ca1 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    opacity: 1;
+}
+body.yotsuba-b .reformed-thread-item.highlighted {
+    background-color: #a2addc !important;
+    border-color: #8994c9 !important;
+    box-shadow: 0 0 5px rgba(0, 0, 255, 0.5);
+}
+
+.reformed-thread-link-wrapper {
+    flex-shrink: 0;
+}
+
+.reformed-thread-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+}
+
+.reformed-thread-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-grow: 1;
+    min-width: 0; /* Important for flexbox text wrapping */
+}
+
+.reformed-thread-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 14px;
+}
+
+.reformed-thread-meta-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.reformed-thread-subject {
+    color: #cc1105;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding-right: 10px;
+    word-break: break-word;
+}
+
+.reformed-thread-stats {
+    font-size: 0.9em;
+    color: #555;
+    font-family: monospace;
+    margin-top: auto;
+}
+
+.reformed-thread-comment {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.thread-action-btn {
+    font-size: 0.8em;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #aaa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    user-select: none;
+    background-color: rgba(0,0,0,0.05);
+    white-space: nowrap;
+}
+.thread-action-btn:hover {
+    background-color: rgba(0,0,0,0.15);
+    border-color: #888;
+}
+
+
+/* --- JSON Modal Styles --- */
+#json-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 10001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#json-modal-content {
+    background-color: #f0e0e6;
+    padding: 20px;
+    border: 1px solid #d9c8cf;
+    width: 80%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: #333;
+}
+
+body.yotsuba-b #json-modal-content {
+    background-color: #d6daf0;
+    border: 1px solid #c3c8e0;
+}
+
+.modal-loader {
+    text-align: center;
+    font-size: 1.5em;
+    padding: 40px;
+}
+
+.json-modal-pre {
+    background-color: rgba(0,0,0,0.05);
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+body.yotsuba-b .json-modal-pre {
+    border-color: #b3b8d1;
+}
+
+.json-modal-reply {
+    border-bottom: 1px solid #d9c8cf;
+    padding: 10px 0;
+    font-size: 13px;
+}
+body.yotsuba-b .json-modal-reply {
+    border-bottom: 1px solid #c3c8e0;
+}
+
+.json-modal-reply:last-child {
+	border-bottom: none;
+}
